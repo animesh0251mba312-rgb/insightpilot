@@ -1,0 +1,501 @@
+CustomerID,Gender,Age,City,TenureMonths,Contract,MonthlyCharges,TotalCharges,SupportCalls,Churn
+C0001,Male,47,Delhi,69,Month-to-month,63.3,4367.7,1,No
+C0002,Male,61,Jaipur,46,Month-to-month,82.87,3812.02,1,No
+C0003,Female,25,Patna,50,Month-to-month,68.25,3412.5,1,No
+C0004,Female,66,Lucknow,65,Month-to-month,35.71,2321.15,2,Yes
+C0005,Male,38,Delhi,42,Month-to-month,33.22,1395.24,3,No
+C0006,Female,69,Jaipur,56,Month-to-month,47.03,2633.68,2,No
+C0007,Female,34,Patna,61,Month-to-month,24.98,1523.78,1,No
+C0008,Female,59,Patna,17,One year,40.57,689.69,2,No
+C0009,Female,42,Lucknow,4,One year,32.36,129.44,3,No
+C0010,Female,18,Lucknow,22,Month-to-month,64.16,1411.52,1,No
+C0011,Female,19,Noida,21,Month-to-month,53.87,1131.27,1,Yes
+C0012,Female,25,Patna,63,One year,75.75,4772.25,1,No
+C0013,Female,49,Noida,66,Month-to-month,46.68,3080.88,0,No
+C0014,Female,49,Delhi,1,Month-to-month,23.22,23.22,1,Yes
+C0015,Male,26,Noida,36,Month-to-month,51.46,1852.56,3,Yes
+C0016,Male,68,Noida,60,Month-to-month,91.74,5504.4,2,No
+C0017,Male,35,Patna,10,Two year,44.3,443.0,3,No
+C0018,Male,22,Patna,58,Month-to-month,58.43,3388.94,5,Yes
+C0019,Male,47,Lucknow,9,Month-to-month,91.72,825.48,1,Yes
+C0020,Female,45,Lucknow,34,Two year,58.63,1993.42,2,No
+C0021,Female,24,Jaipur,59,One year,104.28,6152.52,0,No
+C0022,Male,39,Jaipur,22,Month-to-month,107.22,2358.84,3,Yes
+C0023,Male,51,Noida,25,Month-to-month,49.5,1237.5,1,No
+C0024,Female,39,Noida,21,Two year,89.92,1888.32,3,Yes
+C0025,Male,37,Patna,52,Month-to-month,44.05,2290.6,1,Yes
+C0026,Male,32,Lucknow,19,One year,33.25,631.75,2,No
+C0027,Male,38,Jaipur,72,Month-to-month,61.6,4435.2,0,No
+C0028,Female,32,Patna,33,One year,77.23,2548.59,4,No
+C0029,Male,28,Patna,35,One year,108.88,3810.8,1,Yes
+C0030,Male,30,Noida,37,Two year,33.86,1252.82,2,No
+C0031,Male,24,Delhi,42,One year,87.67,3682.14,2,No
+C0032,Male,23,Patna,40,Month-to-month,65.17,2606.8,2,No
+C0033,Female,33,Noida,37,Month-to-month,32.51,1202.87,2,No
+C0034,Male,47,Noida,72,Month-to-month,112.4,8092.8,2,Yes
+C0035,Male,22,Lucknow,59,One year,86.1,5079.9,1,No
+C0036,Female,41,Delhi,58,Month-to-month,32.24,1869.92,1,No
+C0037,Male,53,Jaipur,51,Month-to-month,106.05,5408.55,2,No
+C0038,Female,55,Jaipur,45,Month-to-month,29.79,1340.55,0,No
+C0039,Male,42,Patna,25,One year,28.8,720.0,1,No
+C0040,Female,51,Jaipur,72,Two year,51.5,3708.0,1,No
+C0041,Male,47,Delhi,34,Month-to-month,109.11,3709.74,1,No
+C0042,Male,68,Lucknow,16,Month-to-month,23.14,370.24,0,No
+C0043,Female,62,Lucknow,61,One year,107.23,6541.03,1,No
+C0044,Male,35,Delhi,12,One year,78.1,937.2,3,Yes
+C0045,Female,20,Patna,62,One year,26.37,,0,No
+C0046,Female,64,Lucknow,45,Two year,74.02,3330.9,2,No
+C0047,Male,18,Delhi,9,Two year,63.59,572.31,2,No
+C0048,Female,38,Jaipur,4,Two year,73.58,294.32,3,No
+C0049,Female,30,Patna,33,One year,90.03,2970.99,4,No
+C0050,Female,53,Noida,3,Month-to-month,84.47,253.41,2,No
+C0051,Female,19,Lucknow,11,One year,114.74,1262.14,1,No
+C0052,Female,60,Patna,38,Month-to-month,34.88,1325.44,0,No
+C0053,Male,50,Noida,70,One year,97.22,6805.4,3,No
+C0054,Female,39,Jaipur,34,One year,59.05,2007.7,2,Yes
+C0055,Female,18,Patna,59,One year,94.41,5570.19,0,No
+C0056,Male,41,,67,Month-to-month,104.72,7016.24,2,Yes
+C0057,Male,47,Jaipur,60,Month-to-month,114.24,6854.4,0,No
+C0058,Female,51,Delhi,46,Month-to-month,45.27,2082.42,1,No
+C0059,Male,38,Jaipur,32,Month-to-month,63.03,2016.96,5,Yes
+C0060,Male,23,Lucknow,38,Two year,109.56,4163.28,5,Yes
+C0061,Male,27,Jaipur,20,Month-to-month,109.85,2197.0,2,Yes
+C0062,Female,46,Delhi,36,Month-to-month,55.42,1995.12,1,No
+C0063,Female,30,Jaipur,28,Month-to-month,109.32,3060.96,1,No
+C0064,Male,23,Patna,18,One year,58.56,1054.08,3,No
+C0065,Female,38,Delhi,72,Month-to-month,55.6,4003.2,1,No
+C0066,Female,29,Patna,1,Two year,91.88,91.88,1,No
+C0067,Female,38,Noida,7,Two year,64.77,453.39,2,Yes
+C0068,Female,51,Lucknow,14,Month-to-month,62.58,876.12,4,Yes
+C0069,Female,26,Noida,70,Month-to-month,56.68,3967.6,1,No
+C0070,Female,69,Patna,50,One year,61.12,3056.0,0,No
+C0071,Male,24,Jaipur,64,Two year,33.28,2129.92,1,No
+C0072,Male,70,Patna,15,Month-to-month,25.8,387.0,2,No
+C0073,Male,37,Delhi,52,One year,91.63,4764.76,1,No
+C0074,Female,31,Lucknow,27,Two year,73.63,1988.01,4,No
+C0075,Male,55,Noida,36,Two year,83.83,3017.88,0,No
+C0076,Female,25,Noida,1,Month-to-month,96.22,,0,Yes
+C0077,Male,51,Noida,45,Month-to-month,41.86,1883.7,1,No
+C0078,Female,45,Jaipur,60,Two year,42.21,2532.6,4,No
+C0079,Female,62,Delhi,48,Month-to-month,46.4,2227.2,1,No
+C0080,Female,41,Noida,12,Month-to-month,48.87,586.44,0,No
+C0081,Female,30,Lucknow,39,One year,92.27,3598.53,2,No
+C0082,Female,38,Jaipur,20,Month-to-month,55.55,1111.0,0,No
+C0083,Female,24,Patna,70,One year,50.7,3549.0,2,No
+C0084,Male,58,Jaipur,64,Month-to-month,80.45,5148.8,1,No
+C0085,Female,25,Noida,14,Two year,37.72,528.08,2,No
+C0086,Male,55,Lucknow,37,Month-to-month,30.11,1114.07,4,Yes
+C0087,Male,38,Lucknow,68,One year,86.23,5863.64,1,No
+C0088,Male,47,Patna,61,Month-to-month,91.86,5603.46,0,No
+C0089,Female,39,Jaipur,51,Month-to-month,48.15,2455.65,0,No
+C0090,Female,50,Noida,47,Month-to-month,80.42,3779.74,2,Yes
+C0091,Male,58,Noida,4,Month-to-month,23.24,,2,Yes
+C0092,Male,48,Jaipur,54,Month-to-month,58.41,3154.14,1,No
+C0093,Male,46,Delhi,35,One year,74.91,2621.85,1,No
+C0094,Male,53,Lucknow,7,Month-to-month,44.07,308.49,1,No
+C0095,Female,42,Jaipur,18,Month-to-month,53.08,955.44,1,Yes
+C0096,Male,67,Noida,39,Two year,77.91,3038.49,3,No
+C0097,Female,23,Noida,53,Two year,76.04,4030.12,0,No
+C0098,Male,68,Delhi,37,Two year,34.65,1282.05,1,No
+C0099,Male,30,Noida,45,Month-to-month,87.13,3920.85,3,Yes
+C0100,Male,69,Delhi,63,Month-to-month,27.6,1738.8,2,No
+C0101,Female,49,Lucknow,50,Month-to-month,112.12,5606.0,1,No
+C0102,Male,63,Lucknow,27,Month-to-month,39.22,1058.94,2,No
+C0103,Male,19,Noida,47,Month-to-month,44.09,2072.23,1,Yes
+C0104,Female,23,Delhi,44,Month-to-month,39.03,1717.32,0,No
+C0105,Female,24,Noida,8,Month-to-month,114.19,913.52,0,Yes
+C0106,Male,41,Delhi,5,Month-to-month,47.23,236.15,3,Yes
+C0107,Male,19,Jaipur,48,Two year,77.5,3720.0,2,No
+C0108,Male,59,Delhi,28,Month-to-month,114.11,3195.08,0,Yes
+C0109,Female,65,Noida,44,Month-to-month,110.26,4851.44,2,No
+C0110,Female,33,Lucknow,24,One year,24.02,576.48,1,No
+C0111,Female,32,Jaipur,17,Month-to-month,69.51,1181.67,3,No
+C0112,Female,50,Noida,11,Month-to-month,77.12,848.32,0,Yes
+C0113,Female,64,Delhi,28,Month-to-month,86.73,2428.44,1,No
+C0114,Female,20,Jaipur,59,Month-to-month,51.91,3062.69,0,No
+C0115,Female,45,Noida,29,One year,51.15,1483.35,0,No
+C0116,Female,28,Jaipur,28,Month-to-month,20.41,571.48,1,Yes
+C0117,Female,44,Lucknow,42,Month-to-month,23.35,980.7,2,Yes
+C0118,Female,39,Patna,71,One year,72.26,5130.46,0,No
+C0119,Male,38,Delhi,29,Two year,27.21,789.09,2,No
+C0120,Male,21,Jaipur,43,Month-to-month,39.24,1687.32,1,Yes
+C0121,Male,65,Lucknow,32,Month-to-month,51.66,1653.12,0,Yes
+C0122,Male,40,Patna,44,Month-to-month,26.69,1174.36,3,No
+C0123,Male,65,Patna,33,Two year,22.93,756.69,2,No
+C0124,Female,30,Patna,46,Two year,108.06,4970.76,5,No
+C0125,Female,62,Lucknow,40,Month-to-month,61.34,2453.6,1,No
+C0126,Male,63,Noida,49,Two year,39.46,1933.54,2,Yes
+C0127,Female,59,Noida,69,Month-to-month,87.3,6023.7,0,No
+C0128,Female,34,Delhi,11,Month-to-month,20.9,229.9,0,No
+C0129,Male,53,Delhi,41,Month-to-month,43.28,1774.48,1,No
+C0130,Male,38,Patna,32,Two year,111.27,3560.64,5,No
+C0131,Male,69,Lucknow,26,Month-to-month,105.28,2737.28,1,Yes
+C0132,Male,60,Noida,18,Month-to-month,80.41,1447.38,2,Yes
+C0133,Male,39,Noida,4,One year,28.85,115.4,1,No
+C0134,Female,47,Noida,29,Month-to-month,50.21,1456.09,1,No
+C0135,Female,66,Noida,60,Month-to-month,22.65,1359.0,1,No
+C0136,Male,20,Lucknow,7,Month-to-month,40.82,285.74,3,No
+C0137,Female,29,Lucknow,30,Two year,22.42,672.6,3,No
+C0138,Female,29,Noida,70,One year,31.99,2239.3,0,No
+C0139,Male,19,Patna,69,Two year,80.16,5531.04,1,No
+C0140,Female,50,Delhi,16,One year,29.54,472.64,0,No
+C0141,Female,54,Noida,1,One year,34.8,34.8,1,No
+C0142,Male,28,Jaipur,49,Two year,105.77,5182.73,1,No
+C0143,Female,57,Delhi,2,One year,51.87,103.74,1,No
+C0144,Female,31,Patna,22,One year,51.63,1135.86,2,No
+C0145,Male,64,Patna,36,Month-to-month,28.22,1015.92,2,No
+C0146,Male,51,Delhi,63,Month-to-month,95.61,6023.43,5,No
+C0147,Female,43,Patna,7,One year,84.26,589.82,0,Yes
+C0148,Male,44,Noida,48,Month-to-month,71.98,3455.04,1,Yes
+C0149,Female,27,Delhi,39,Two year,78.7,3069.3,1,No
+C0150,Male,32,Jaipur,10,One year,29.54,295.4,1,No
+C0151,Female,35,Lucknow,61,Month-to-month,44.73,2728.53,3,No
+C0152,Female,47,Noida,61,Two year,75.45,4602.45,2,No
+C0153,Female,43,Patna,35,Month-to-month,110.46,3866.1,0,Yes
+C0154,Male,51,Lucknow,69,Month-to-month,97.63,6736.47,1,No
+C0155,Female,59,Lucknow,44,Month-to-month,80.87,3558.28,0,No
+C0156,Female,20,Jaipur,66,Two year,69.29,4573.14,1,No
+C0157,Female,61,Noida,70,One year,21.44,1500.8,3,No
+C0158,Male,32,Patna,42,Two year,104.62,4394.04,3,No
+C0159,Female,24,Delhi,21,Month-to-month,26.35,553.35,2,Yes
+C0160,Male,34,Lucknow,11,Two year,32.26,354.86,2,No
+C0161,Female,58,Delhi,41,One year,85.84,3519.44,1,No
+C0162,Male,64,Delhi,14,One year,97.15,1360.1,2,Yes
+C0163,Female,58,Delhi,55,Two year,94.72,5209.6,0,No
+C0164,Female,20,Noida,67,Month-to-month,62.98,4219.66,1,No
+C0165,Female,23,Lucknow,18,Month-to-month,36.82,662.76,0,No
+C0166,Female,36,Lucknow,40,One year,23.35,934.0,2,No
+C0167,Male,18,Patna,4,Two year,100.88,403.52,1,Yes
+C0168,Male,28,Patna,13,Month-to-month,112.88,1467.44,2,Yes
+C0169,Male,31,Noida,28,One year,43.19,1209.32,1,No
+C0170,Female,54,Delhi,64,Month-to-month,102.28,6545.92,0,No
+C0171,Male,50,Jaipur,70,One year,58.24,4076.8,4,No
+C0172,Female,60,Patna,47,One year,49.58,2330.26,1,No
+C0173,Female,19,Patna,43,Month-to-month,67.99,2923.57,2,No
+C0174,Male,21,Jaipur,42,One year,20.78,872.76,1,No
+C0175,Male,56,Noida,5,Month-to-month,62.06,310.3,1,Yes
+C0176,Male,63,Jaipur,28,Two year,38.96,1090.88,2,No
+C0177,Male,51,Lucknow,71,Month-to-month,87.68,6225.28,2,No
+C0178,Female,54,Delhi,30,Month-to-month,67.74,2032.2,1,Yes
+C0179,Male,,Patna,16,One year,102.54,1640.64,1,Yes
+C0180,Male,29,Delhi,18,Month-to-month,105.18,1893.24,1,Yes
+C0181,Female,57,Delhi,52,One year,50.09,2604.68,2,No
+C0182,Female,66,Patna,3,Month-to-month,46.64,139.92,0,Yes
+C0183,Male,66,Patna,70,One year,109.22,7645.4,2,No
+C0184,Male,33,Delhi,64,One year,67.88,4344.32,2,No
+C0185,Male,19,Delhi,41,Two year,29.17,1195.97,1,No
+C0186,Male,59,Delhi,34,Month-to-month,24.36,828.24,1,No
+C0187,Female,25,Lucknow,55,Month-to-month,114.09,6274.95,1,Yes
+C0188,Male,21,,40,One year,75.02,3000.8,1,No
+C0189,Female,49,Noida,35,One year,25.18,881.3,0,No
+C0190,Male,42,Patna,24,Month-to-month,68.57,1645.68,0,Yes
+C0191,Female,56,Patna,33,One year,67.89,2240.37,1,No
+C0192,Male,44,Delhi,55,Month-to-month,61.36,3374.8,1,No
+C0193,Male,27,Noida,4,Month-to-month,110.37,441.48,4,Yes
+C0194,Male,65,Lucknow,2,Two year,110.13,220.26,1,No
+C0195,Female,41,Delhi,52,Month-to-month,31.87,1657.24,2,Yes
+C0196,Male,62,Noida,27,Month-to-month,34.41,929.07,0,No
+C0197,Female,51,Patna,58,One year,58.71,3405.18,2,No
+C0198,Female,46,Lucknow,3,One year,99.23,297.69,3,Yes
+C0199,Female,32,Lucknow,66,One year,79.26,5231.16,1,Yes
+C0200,Male,20,Jaipur,9,Two year,89.33,803.97,5,No
+C0201,Female,21,Jaipur,30,Month-to-month,74.73,2241.9,0,Yes
+C0202,Male,40,Jaipur,70,One year,39.96,2797.2,1,No
+C0203,Male,43,Patna,8,Two year,97.69,781.52,1,No
+C0204,Male,37,Patna,48,One year,21.33,1023.84,1,No
+C0205,Female,63,Noida,53,One year,86.36,4577.08,0,No
+C0206,Female,70,Jaipur,31,Month-to-month,38.46,1192.26,1,No
+C0207,Male,22,Noida,6,One year,64.75,388.5,3,No
+C0208,Male,54,Noida,38,Month-to-month,112.64,4280.32,2,No
+C0209,Female,56,Jaipur,32,One year,71.21,2278.72,2,No
+C0210,Female,39,Noida,63,Month-to-month,25.41,1600.83,3,No
+C0211,Female,38,Patna,50,Month-to-month,60.73,3036.5,2,Yes
+C0212,Male,37,Lucknow,25,One year,82.73,2068.25,1,No
+C0213,Female,39,Delhi,5,Month-to-month,25.39,126.95,2,Yes
+C0214,Female,58,Noida,43,Month-to-month,44.0,1892.0,0,No
+C0215,Male,65,Lucknow,21,Two year,21.74,,2,No
+C0216,Male,23,Noida,50,Month-to-month,71.31,3565.5,2,No
+C0217,Female,25,Patna,63,Two year,56.24,3543.12,2,No
+C0218,Male,61,Jaipur,26,One year,67.85,1764.1,2,No
+C0219,Female,24,Lucknow,66,Month-to-month,48.1,3174.6,3,Yes
+C0220,Female,53,Noida,38,One year,82.4,3131.2,1,No
+C0221,Female,21,Patna,39,Month-to-month,36.44,1421.16,1,Yes
+C0222,Female,41,,56,Month-to-month,106.13,5943.28,3,No
+C0223,Female,19,Lucknow,57,Two year,111.21,6338.97,1,Yes
+C0224,Male,55,Lucknow,66,One year,66.83,4410.78,2,No
+C0225,Male,47,Delhi,72,One year,64.21,4623.12,2,No
+C0226,Male,39,Noida,11,One year,101.66,1118.26,1,No
+C0227,Female,54,Jaipur,30,One year,47.53,1425.9,6,No
+C0228,Male,25,Noida,68,One year,96.3,6548.4,1,No
+C0229,Male,,Delhi,23,Month-to-month,47.29,1087.67,0,No
+C0230,Female,,Lucknow,1,Month-to-month,88.4,88.4,3,Yes
+C0231,Female,40,Lucknow,42,Month-to-month,51.73,2172.66,2,No
+C0232,Male,20,Noida,55,Month-to-month,77.25,4248.75,3,Yes
+C0233,Female,62,Jaipur,54,Month-to-month,107.96,5829.84,2,No
+C0234,Male,22,,59,Two year,25.16,1484.44,4,No
+C0235,Female,34,Delhi,47,Month-to-month,96.69,4544.43,2,Yes
+C0236,Female,41,Lucknow,10,Month-to-month,71.48,714.8,2,Yes
+C0237,Female,56,Delhi,61,Month-to-month,56.01,,0,No
+C0238,Female,61,Noida,31,One year,53.28,1651.68,2,Yes
+C0239,Male,23,Delhi,62,Two year,26.59,1648.58,2,No
+C0240,Female,28,Lucknow,59,Two year,44.55,2628.45,3,Yes
+C0241,Female,37,Patna,70,Month-to-month,79.2,5544.0,1,No
+C0242,Male,44,,2,Month-to-month,29.27,58.54,3,Yes
+C0243,Female,24,Patna,63,Two year,83.59,5266.17,3,No
+C0244,Male,69,Lucknow,46,Month-to-month,111.41,5124.86,1,Yes
+C0245,Male,,Patna,35,One year,113.17,3960.95,1,No
+C0246,Male,61,Noida,58,Month-to-month,104.48,6059.84,0,No
+C0247,Male,,Delhi,69,Two year,96.63,6667.47,2,No
+C0248,Male,,Noida,37,Month-to-month,36.91,1365.67,1,No
+C0249,Female,65,Lucknow,7,Month-to-month,112.16,785.12,2,Yes
+C0250,Female,53,Jaipur,53,Month-to-month,39.26,2080.78,2,No
+C0251,Male,34,Lucknow,17,Month-to-month,102.56,1743.52,1,No
+C0252,Male,49,Lucknow,17,Two year,103.4,1757.8,1,Yes
+C0253,Male,27,Jaipur,14,Two year,79.08,1107.12,2,No
+C0254,Male,48,Noida,15,Month-to-month,69.52,1042.8,4,Yes
+C0255,Female,29,Patna,66,One year,39.04,2576.64,4,No
+C0256,Female,49,Noida,27,Month-to-month,69.35,1872.45,1,No
+C0257,Female,57,Lucknow,8,Month-to-month,47.61,380.88,5,Yes
+C0258,Female,42,Noida,13,Month-to-month,31.96,415.48,3,Yes
+C0259,Male,59,Lucknow,29,Month-to-month,32.18,933.22,2,No
+C0260,Female,37,Delhi,25,Month-to-month,96.11,2402.75,1,No
+C0261,Female,46,Noida,23,One year,107.63,2475.49,2,Yes
+C0262,Male,30,Patna,69,One year,33.48,2310.12,1,No
+C0263,Female,37,Jaipur,63,Month-to-month,21.26,1339.38,4,No
+C0264,Male,21,Patna,42,One year,45.05,1892.1,2,No
+C0265,Male,67,Lucknow,72,Two year,32.77,2359.44,4,No
+C0266,Female,37,Jaipur,25,Month-to-month,37.92,948.0,0,No
+C0267,Female,53,Delhi,10,Month-to-month,75.42,754.2,2,Yes
+C0268,Female,58,Delhi,20,One year,60.12,1202.4,1,No
+C0269,Male,48,Patna,7,Month-to-month,60.78,425.46,2,Yes
+C0270,Female,47,Delhi,69,One year,39.53,2727.57,1,No
+C0271,Male,60,Noida,16,Month-to-month,83.14,1330.24,3,No
+C0272,Female,26,Delhi,33,One year,47.5,1567.5,1,No
+C0273,Female,22,Lucknow,15,Month-to-month,57.92,868.8,1,No
+C0274,Female,61,Noida,71,Month-to-month,64.02,4545.42,0,No
+C0275,Male,64,,12,Month-to-month,105.92,1271.04,1,No
+C0276,Male,20,Delhi,38,One year,43.4,1649.2,2,No
+C0277,Female,46,Delhi,69,Month-to-month,88.27,6090.63,4,No
+C0278,Female,67,Lucknow,38,Two year,49.39,1876.82,2,No
+C0279,Female,41,Patna,65,Month-to-month,104.97,6823.05,4,No
+C0280,Male,52,Noida,65,Month-to-month,57.44,3733.6,1,No
+C0281,Female,37,Delhi,56,Month-to-month,67.99,3807.44,1,Yes
+C0282,Female,47,Delhi,54,Month-to-month,103.34,5580.36,2,Yes
+C0283,Female,35,Delhi,42,Month-to-month,83.91,3524.22,1,Yes
+C0284,Male,39,Jaipur,42,One year,28.96,1216.32,2,No
+C0285,Male,60,Delhi,60,One year,33.0,1980.0,0,No
+C0286,Male,61,Lucknow,31,Month-to-month,114.12,3537.72,1,Yes
+C0287,Female,29,Noida,69,Month-to-month,22.77,1571.13,0,No
+C0288,Male,18,Jaipur,64,Month-to-month,48.58,3109.12,1,Yes
+C0289,Female,68,Noida,27,One year,111.09,2999.43,3,No
+C0290,Male,18,Jaipur,30,Month-to-month,21.44,643.2,2,No
+C0291,Male,45,Jaipur,52,Two year,35.33,1837.16,0,No
+C0292,Male,45,Noida,67,One year,40.27,2698.09,0,No
+C0293,Male,51,Noida,7,One year,28.21,197.47,3,No
+C0294,Female,33,Patna,5,One year,64.84,324.2,3,No
+C0295,Male,24,Noida,18,One year,76.28,1373.04,3,Yes
+C0296,Male,39,Noida,31,Month-to-month,50.24,1557.44,0,No
+C0297,Male,69,Noida,12,Month-to-month,30.32,363.84,1,Yes
+C0298,Male,46,Lucknow,38,Month-to-month,97.04,3687.52,0,No
+C0299,Female,41,Noida,39,Month-to-month,96.42,3760.38,0,No
+C0300,Female,20,Lucknow,69,Month-to-month,73.4,5064.6,1,No
+C0301,Female,67,Jaipur,54,Month-to-month,33.09,1786.86,1,No
+C0302,Female,70,Patna,19,One year,71.48,1358.12,0,No
+C0303,Female,20,Jaipur,57,Month-to-month,79.8,4548.6,2,Yes
+C0304,Female,53,Lucknow,59,Month-to-month,60.69,3580.71,0,No
+C0305,Female,58,Delhi,49,Month-to-month,102.07,5001.43,0,No
+C0306,Female,23,Jaipur,49,Month-to-month,57.05,2795.45,2,No
+C0307,Male,37,Noida,23,Two year,68.53,,3,Yes
+C0308,Female,57,Jaipur,52,Month-to-month,30.84,1603.68,1,No
+C0309,Male,63,Patna,10,Month-to-month,73.54,735.4,2,Yes
+C0310,Female,46,Noida,46,Month-to-month,92.81,4269.26,2,No
+C0311,Male,33,Noida,67,Month-to-month,89.47,5994.49,0,No
+C0312,Female,54,Noida,70,Month-to-month,44.41,3108.7,2,No
+C0313,Male,35,Jaipur,22,Month-to-month,114.23,2513.06,1,Yes
+C0314,Male,57,Noida,24,Month-to-month,88.39,2121.36,1,No
+C0315,Male,18,Lucknow,45,Month-to-month,60.26,2711.7,1,Yes
+C0316,Male,70,Lucknow,29,One year,59.42,1723.18,0,No
+C0317,Female,32,Noida,53,Month-to-month,94.04,4984.12,3,No
+C0318,Female,24,Lucknow,15,One year,36.69,550.35,1,No
+C0319,Male,24,Patna,13,Month-to-month,80.76,1049.88,1,No
+C0320,Male,70,Lucknow,4,Month-to-month,88.29,353.16,1,Yes
+C0321,Male,67,Patna,34,Two year,69.05,2347.7,0,No
+C0322,Female,43,Lucknow,16,Month-to-month,102.95,1647.2,0,No
+C0323,Female,58,Lucknow,22,Two year,64.52,1419.44,2,No
+C0324,Male,28,Lucknow,66,Two year,64.16,4234.56,1,No
+C0325,Female,67,Patna,59,One year,47.04,2775.36,3,No
+C0326,Male,37,Patna,61,Month-to-month,107.34,6547.74,4,No
+C0327,Male,49,Noida,43,One year,50.05,2152.15,1,No
+C0328,Female,37,Jaipur,9,One year,86.05,774.45,2,No
+C0329,Male,23,Delhi,54,One year,58.89,3180.06,1,No
+C0330,Female,65,Delhi,44,Month-to-month,108.87,4790.28,2,No
+C0331,Male,58,Delhi,66,Two year,110.06,7263.96,2,No
+C0332,Male,45,Jaipur,35,Two year,22.85,799.75,2,No
+C0333,Female,70,Patna,13,Month-to-month,114.48,,3,Yes
+C0334,Male,21,Delhi,43,Month-to-month,77.47,3331.21,0,No
+C0335,Male,40,Patna,33,Month-to-month,27.02,891.66,0,No
+C0336,Female,55,Lucknow,48,Two year,67.22,3226.56,4,No
+C0337,Male,36,Noida,28,Two year,24.7,691.6,2,No
+C0338,Female,,Lucknow,23,Two year,72.14,1659.22,2,No
+C0339,Female,27,Noida,10,One year,37.62,376.2,0,No
+C0340,Male,61,Delhi,70,One year,54.95,3846.5,0,No
+C0341,Male,31,Delhi,55,One year,48.95,2692.25,0,No
+C0342,Female,20,Jaipur,34,One year,77.21,2625.14,0,No
+C0343,Male,27,Patna,17,Two year,98.12,1668.04,3,No
+C0344,Female,63,Lucknow,46,One year,108.97,5012.62,0,No
+C0345,Female,44,Jaipur,30,Month-to-month,51.24,1537.2,2,Yes
+C0346,Female,65,Delhi,46,Month-to-month,74.12,3409.52,2,No
+C0347,Female,45,Patna,7,Month-to-month,20.56,143.92,2,Yes
+C0348,Female,18,Patna,14,One year,55.36,775.04,1,No
+C0349,Female,60,Delhi,53,One year,111.27,5897.31,1,No
+C0350,Female,43,Patna,5,Month-to-month,31.29,,1,Yes
+C0351,Male,23,Noida,49,Two year,102.63,5028.87,1,No
+C0352,Female,24,,30,One year,81.99,2459.7,3,No
+C0353,Male,21,Jaipur,1,Month-to-month,47.92,47.92,4,Yes
+C0354,Female,46,Lucknow,56,Month-to-month,93.93,5260.08,3,Yes
+C0355,Male,53,Delhi,51,Month-to-month,47.48,2421.48,2,No
+C0356,Female,22,Jaipur,59,Month-to-month,105.01,6195.59,1,Yes
+C0357,Female,48,Noida,65,Month-to-month,27.86,1810.9,1,No
+C0358,Male,65,Noida,53,Month-to-month,31.3,1658.9,4,No
+C0359,Female,66,Noida,61,Two year,91.25,5566.25,1,No
+C0360,Male,27,Patna,9,Month-to-month,62.67,564.03,0,No
+C0361,Female,,Delhi,67,Two year,34.01,2278.67,3,No
+C0362,Female,53,Patna,66,One year,68.78,,4,No
+C0363,Female,58,Lucknow,50,Two year,48.21,2410.5,4,Yes
+C0364,Male,52,Delhi,58,Month-to-month,72.18,4186.44,1,No
+C0365,Female,49,Lucknow,54,Month-to-month,90.65,4895.1,2,Yes
+C0366,Female,35,Delhi,64,One year,101.4,6489.6,1,No
+C0367,Male,67,Lucknow,65,Month-to-month,25.61,1664.65,0,No
+C0368,Female,29,Noida,38,Month-to-month,76.27,2898.26,0,No
+C0369,Female,52,Noida,59,One year,113.45,6693.55,1,No
+C0370,Female,66,Delhi,66,One year,63.68,4202.88,1,No
+C0371,Female,51,Patna,22,Month-to-month,93.11,2048.42,2,Yes
+C0372,Male,20,Noida,4,Month-to-month,29.24,116.96,2,Yes
+C0373,Female,28,Delhi,13,Two year,102.98,1338.74,4,Yes
+C0374,Male,31,Jaipur,3,Month-to-month,75.3,225.9,2,Yes
+C0375,Male,,Jaipur,32,One year,104.39,3340.48,3,No
+C0376,Female,35,Lucknow,2,Month-to-month,94.78,189.56,0,Yes
+C0377,Female,,Patna,19,Two year,102.58,1949.02,3,No
+C0378,Male,48,Patna,19,Month-to-month,25.44,483.36,2,No
+C0379,Male,41,Jaipur,51,Month-to-month,87.97,4486.47,1,No
+C0380,Female,37,Jaipur,18,Month-to-month,38.71,696.78,1,No
+C0381,Male,25,Lucknow,69,One year,45.25,3122.25,2,No
+C0382,Male,23,Jaipur,14,Two year,50.85,711.9,3,No
+C0383,Male,33,Lucknow,70,Month-to-month,76.17,5331.9,0,No
+C0384,Male,48,Jaipur,41,Month-to-month,79.65,3265.65,3,No
+C0385,Female,19,Lucknow,18,One year,108.49,1952.82,4,Yes
+C0386,Male,,Jaipur,3,One year,21.21,63.63,3,No
+C0387,Male,31,Patna,23,Month-to-month,38.38,882.74,1,No
+C0388,Male,55,Delhi,43,One year,54.39,2338.77,1,No
+C0389,Male,52,Noida,8,Month-to-month,97.71,781.68,0,No
+C0390,Male,43,Lucknow,12,Two year,72.24,866.88,1,No
+C0391,Male,51,Jaipur,9,Month-to-month,68.64,617.76,1,No
+C0392,Male,34,Delhi,49,One year,92.22,4518.78,1,No
+C0393,Male,28,Delhi,7,One year,82.23,575.61,2,Yes
+C0394,Female,18,Delhi,2,One year,47.54,95.08,2,No
+C0395,Male,47,Delhi,33,Month-to-month,28.28,933.24,4,No
+C0396,Female,46,Patna,23,One year,63.92,1470.16,0,Yes
+C0397,Female,24,Noida,42,One year,103.62,4352.04,2,No
+C0398,Male,51,Patna,68,Month-to-month,76.82,5223.76,0,No
+C0399,Male,30,Jaipur,62,Month-to-month,25.06,1553.72,1,No
+C0400,Male,41,Jaipur,39,Two year,61.81,2410.59,2,Yes
+C0401,Male,42,Jaipur,47,One year,56.54,2657.38,0,No
+C0402,Male,68,Noida,59,Month-to-month,75.33,4444.47,1,No
+C0403,Male,50,Lucknow,32,One year,75.78,2424.96,2,No
+C0404,Female,28,Lucknow,48,Month-to-month,110.38,5298.24,2,Yes
+C0405,Female,34,Delhi,16,Month-to-month,52.12,833.92,3,No
+C0406,Male,61,Jaipur,44,Two year,58.77,2585.88,1,No
+C0407,Male,24,Patna,18,Month-to-month,78.28,1409.04,1,No
+C0408,Female,56,Lucknow,14,Month-to-month,104.21,1458.94,2,Yes
+C0409,Female,39,Jaipur,55,Month-to-month,87.08,4789.4,1,Yes
+C0410,Male,65,Patna,42,Month-to-month,64.73,2718.66,1,No
+C0411,Male,39,Noida,28,Month-to-month,97.38,2726.64,1,Yes
+C0412,Male,67,Delhi,3,Month-to-month,66.1,198.3,1,No
+C0413,Female,26,Noida,18,Month-to-month,111.53,2007.54,3,Yes
+C0414,Male,30,Delhi,58,Month-to-month,46.84,2716.72,1,No
+C0415,Male,41,Lucknow,34,Month-to-month,32.1,1091.4,1,No
+C0416,Female,66,Jaipur,70,Month-to-month,98.89,6922.3,0,Yes
+C0417,Male,64,Patna,65,One year,48.24,3135.6,3,No
+C0418,Male,39,Patna,62,Two year,100.5,6231.0,2,No
+C0419,Male,63,Jaipur,2,Month-to-month,77.89,155.78,5,Yes
+C0420,Female,53,Patna,4,One year,68.35,273.4,1,No
+C0421,Male,70,Lucknow,42,Month-to-month,28.27,1187.34,1,No
+C0422,Female,68,Noida,25,Month-to-month,94.7,2367.5,0,Yes
+C0423,Male,61,Patna,61,Month-to-month,26.26,1601.86,2,No
+C0424,Male,49,Delhi,23,Two year,111.69,2568.87,5,Yes
+C0425,Male,37,Jaipur,12,Month-to-month,103.31,,1,Yes
+C0426,Male,48,Patna,9,Two year,48.78,439.02,1,No
+C0427,Female,61,Noida,22,Month-to-month,32.15,707.3,1,No
+C0428,Female,21,Noida,46,One year,104.14,4790.44,1,Yes
+C0429,Male,37,Lucknow,10,Two year,65.59,655.9,0,No
+C0430,Female,49,Lucknow,58,Two year,31.86,1847.88,1,No
+C0431,Male,58,Noida,22,Month-to-month,67.36,1481.92,2,No
+C0432,Male,30,,23,Month-to-month,43.45,999.35,1,Yes
+C0433,Male,32,Patna,48,Month-to-month,58.74,2819.52,2,Yes
+C0434,Male,,Lucknow,63,One year,80.82,5091.66,0,No
+C0435,Male,58,Patna,32,Month-to-month,106.96,3422.72,2,No
+C0436,Male,38,Lucknow,58,Month-to-month,96.09,5573.22,1,No
+C0437,Female,22,Jaipur,22,Two year,35.3,776.6,0,No
+C0438,Female,69,Noida,10,Month-to-month,65.35,653.5,3,Yes
+C0439,Male,37,Noida,60,Month-to-month,66.73,4003.8,1,Yes
+C0440,Female,51,Jaipur,56,Two year,114.0,6384.0,3,No
+C0441,Male,38,Patna,55,Month-to-month,28.26,1554.3,3,No
+C0442,Female,56,Patna,64,Month-to-month,68.52,4385.28,2,No
+C0443,Male,58,Delhi,36,Month-to-month,106.86,3846.96,1,No
+C0444,Female,27,Patna,15,Month-to-month,57.89,868.35,0,Yes
+C0445,Female,24,Jaipur,43,Month-to-month,44.86,1928.98,3,No
+C0446,Female,34,Lucknow,42,One year,72.81,3058.02,1,No
+C0447,Female,22,Patna,28,Two year,50.41,1411.48,2,No
+C0448,Male,64,Lucknow,46,One year,108.07,4971.22,4,No
+C0449,Female,68,Lucknow,19,One year,28.06,533.14,2,No
+C0450,Female,24,Noida,44,Month-to-month,39.64,1744.16,2,No
+C0451,Female,33,Jaipur,58,One year,27.97,1622.26,1,No
+C0452,Male,68,Lucknow,7,One year,87.63,613.41,3,Yes
+C0453,Female,49,Patna,33,One year,47.85,1579.05,2,No
+C0454,Female,40,Delhi,48,Two year,105.52,5064.96,1,No
+C0455,Female,26,Lucknow,4,One year,104.89,419.56,1,No
+C0456,Male,38,Delhi,46,Month-to-month,108.96,5012.16,0,No
+C0457,Female,36,Delhi,66,One year,44.33,2925.78,1,No
+C0458,Male,45,Patna,60,Month-to-month,20.06,1203.6,2,No
+C0459,Male,52,Noida,50,Month-to-month,56.82,2841.0,2,No
+C0460,Female,41,Noida,58,One year,111.44,6463.52,2,No
+C0461,Female,29,Lucknow,27,Two year,92.56,2499.12,3,No
+C0462,Male,42,Patna,24,Month-to-month,25.67,616.08,3,Yes
+C0463,Female,49,Delhi,7,Month-to-month,86.74,607.18,0,No
+C0464,Female,40,Patna,52,One year,107.12,5570.24,4,Yes
+C0465,Male,63,Noida,23,Month-to-month,111.93,2574.39,4,Yes
+C0466,Female,55,Patna,63,Month-to-month,88.02,5545.26,0,No
+C0467,Male,65,Lucknow,34,Month-to-month,101.98,3467.32,2,Yes
+C0468,Female,32,Lucknow,65,Month-to-month,99.96,6497.4,2,No
+C0469,Female,43,Jaipur,10,One year,54.04,540.4,2,No
+C0470,Male,26,Lucknow,12,One year,29.41,352.92,0,No
+C0471,Male,67,Noida,25,Month-to-month,89.11,2227.75,2,Yes
+C0472,Female,41,Noida,2,Two year,33.01,66.02,0,No
+C0473,Female,61,Jaipur,36,Two year,56.5,2034.0,2,No
+C0474,Female,22,Noida,47,Month-to-month,114.59,5385.73,2,Yes
+C0475,Female,55,Patna,48,Month-to-month,73.18,3512.64,0,No
+C0476,Male,41,Jaipur,16,Month-to-month,69.57,1113.12,5,Yes
+C0477,Male,65,Noida,12,Two year,110.05,1320.6,1,No
+C0478,Female,44,Delhi,41,Two year,46.98,1926.18,1,No
+C0479,Male,24,Delhi,46,Month-to-month,114.95,5287.7,1,No
+C0480,Male,59,Patna,69,Month-to-month,106.64,7358.16,0,No
+C0481,Female,55,Patna,65,Month-to-month,54.57,3547.05,1,No
+C0482,Male,23,Jaipur,28,Month-to-month,51.09,1430.52,3,No
+C0483,Female,25,Jaipur,12,Two year,32.02,384.24,1,No
+C0484,Male,39,Delhi,19,Month-to-month,106.99,2032.81,3,Yes
+C0485,Male,55,Patna,64,Month-to-month,37.65,2409.6,0,No
+C0486,Male,59,Jaipur,33,Month-to-month,20.85,688.05,5,Yes
+C0487,Male,19,Lucknow,72,Month-to-month,104.56,7528.32,1,No
+C0488,Female,35,Jaipur,48,One year,76.82,3687.36,1,No
+C0489,Male,67,Noida,43,Month-to-month,83.83,3604.69,1,No
+C0490,Female,62,Noida,8,Month-to-month,89.65,717.2,4,Yes
+C0491,Male,20,Noida,43,Month-to-month,24.05,1034.15,1,No
+C0492,Male,56,Noida,28,Two year,28.73,804.44,0,No
+C0493,Male,62,Delhi,61,One year,67.48,4116.28,4,Yes
+C0494,Male,20,Patna,10,Month-to-month,24.77,247.7,3,Yes
+C0495,Male,38,Noida,14,Two year,67.91,950.74,1,No
+C0496,Female,38,Noida,48,Month-to-month,89.95,4317.6,3,Yes
+C0497,Female,59,Noida,49,One year,82.45,4040.05,0,No
+C0498,Male,58,Lucknow,60,Month-to-month,78.58,4714.8,0,No
+C0499,Male,47,Jaipur,38,Two year,24.41,927.58,1,No
+C0500,Male,45,Patna,28,Month-to-month,42.48,1189.44,0,No

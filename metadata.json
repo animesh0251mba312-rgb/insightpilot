@@ -1,0 +1,6 @@
+{
+  "name": "InsightPilot",
+  "description": "AI-powered data analytics advisor for profiling CSV and Excel datasets, detecting data quality issues, and generating tailored ML & statistical recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

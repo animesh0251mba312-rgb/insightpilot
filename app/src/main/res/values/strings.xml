@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">InsightPilot</string>
+    <string name="app_tagline">AI-Powered Data Analytics Advisor</string>
+    <string name="upload_cta">Upload CSV or Excel</string>
+    <string name="upload_new_file">New File</string>
+    <string name="export_report">Export Report</string>
+    <string name="hero_banner_desc">Data analytics dashboard illustration</string>
+    <string name="tab_data_profile">Data Profile</string>
+    <string name="tab_quality_issues">Quality Issues</string>
+    <string name="tab_recommendations">Recommendations</string>
+    <string name="tab_business_insights">Business Insights</string>
+    <string name="sheet_picker_title">Select Workbook Sheet</string>
+    <string name="sheet_picker_subtitle">This Excel workbook contains multiple sheets. Choose one to profile and analyze.</string>
+    <string name="business_goal_label">Business Goal (Optional)</string>
+    <string name="business_goal_placeholder">e.g., Reduce churn by 15%, segment buyers, predict demand…</string>
+    <string name="analyze_with_ai">Run AI Advisor</string>
+    <string name="retry_ai">Retry Analysis</string>
+    <string name="pii_masked_notice">PII Masked: names, emails &amp; phone numbers scrubbed before AI call</string>
+    <string name="error_unsupported_file">Unsupported file format. Please choose a .csv, .xlsx, or .xls file.</string>
+    <string name="error_empty_file">The selected file is empty or contains no readable data.</string>
+    <string name="error_corrupt_file">Could not parse this file. It may be corrupt, password-protected, or malformed.</string>
+</resources>

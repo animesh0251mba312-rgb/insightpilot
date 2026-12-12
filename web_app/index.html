@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightPilot — AI-Powered Data Analytics Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F5F7FA; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
+          IP
+        </div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight text-slate-900">InsightPilot</h1>
+          <p class="text-xs text-slate-500">AI-Powered Data Analytics Advisor</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+          <label for="apiKeyInput" class="text-xs font-medium text-slate-600 whitespace-nowrap">Gemini API Key:</label>
+          <input id="apiKeyInput" type="password" placeholder="Optional (uses server key)"
+            class="text-xs bg-transparent outline-none w-40 sm:w-48 text-slate-800" />
+        </div>
+        <button id="exportBtn" disabled
+          class="px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Download Report (.md)
+        </button>
+        <button id="resetBtn" class="hidden px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+          New Dataset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Upload View -->
+    <section id="uploadView" class="max-w-2xl mx-auto space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-teal-900 to-indigo-900 p-6 text-white">
+          <span class="inline-block text-[11px] uppercase tracking-wider font-semibold bg-white/15 px-2.5 py-1 rounded-full mb-3">
+            Automated Profiling + Gemini Advisory
+          </span>
+          <h2 class="text-2xl font-bold mb-1">Upload any CSV or Excel dataset</h2>
+          <p class="text-sm text-slate-200">
+            Deterministic statistical profiling runs locally in your browser; PII is masked before Gemini recommends objectives, algorithms, and business insights.
+          </p>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <label id="dropZone"
+            class="flex flex-col items-center justify-center border-2 border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50 rounded-xl p-8 cursor-pointer transition text-center">
+            <input id="fileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.xlsm" class="hidden" />
+            <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mb-3 font-bold text-xl">
+              +
+            </div>
+            <p class="font-semibold text-slate-800">Click to choose a file or drag &amp; drop here</p>
+            <p class="text-xs text-slate-500 mt-1">Supports .csv, .xlsx (multi-sheet), and .xls</p>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="openPasteModalBtn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+              Paste CSV / Table Text
+            </button>
+            <button id="openUrlModalBtn" type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+              Import from Public CSV URL
+            </button>
+          </div>
+
+          <div id="uploadErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <p class="font-semibold text-slate-800 mb-1">Code-Calculated Profiling</p>
+          <p class="text-slate-500">Types, missingness, duplicates, outliers, ID/constant/imbalance flags, correlations &amp; Health Score.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <p class="font-semibold text-slate-800 mb-1">Automatic PII Masking</p>
+          <p class="text-slate-500">Names, emails, and phone numbers are scrubbed locally before sample rows reach Gemini.</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <p class="font-semibold text-slate-800 mb-1">Open-Ended ML Ranking</p>
+          <p class="text-slate-500">Supports supervised prediction plus no-target clustering, anomaly detection &amp; association rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sheet Picker View -->
+    <section id="sheetPickerView" class="hidden max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+      <div>
+        <h2 class="text-xl font-bold">Select Workbook Sheet</h2>
+        <p id="sheetPickerSubtitle" class="text-sm text-slate-500 mt-1"></p>
+      </div>
+      <div id="sheetList" class="space-y-2"></div>
+      <button id="sheetBackBtn" class="w-full py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        Choose Another File
+      </button>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="dashFileName" class="text-lg font-bold text-slate-900"></h2>
+            <span id="dashSheetBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
+          </div>
+          <p id="dashSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="switchSheetBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50">
+          Switch Sheet
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="flex flex-wrap gap-2 border-b border-slate-200 pb-2" role="tablist">
+        <button data-tab="profile" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white">Data Profile</button>
+        <button data-tab="quality" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200">
+          Quality Issues <span id="issuesBadge" class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700">0</span>
+        </button>
+        <button data-tab="recommendations" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200">Recommendations</button>
+        <button data-tab="insights" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200">Business Insights</button>
+      </nav>
+
+      <!-- Tab Panels -->
+      <div id="tab-profile" class="tab-panel space-y-5"></div>
+      <div id="tab-quality" class="tab-panel hidden space-y-5"></div>
+      <div id="tab-recommendations" class="tab-panel hidden space-y-5"></div>
+      <div id="tab-insights" class="tab-panel hidden space-y-5"></div>
+    </section>
+  </main>
+
+  <!-- Paste CSV Modal -->
+  <div id="pasteModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+      <h3 class="text-lg font-bold">Paste CSV / Table Data</h3>
+      <textarea id="pasteTextarea" rows="7" placeholder="col1,col2,col3&#10;val1,val2,val3"
+        class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono-code outline-none focus:border-teal-600"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="cancelPasteBtn" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300">Cancel</button>
+        <button id="submitPasteBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-700 text-white">Analyze Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL Modal -->
+  <div id="urlModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl">
+      <h3 class="text-lg font-bold">Import from Public CSV / Excel URL</h3>
+      <p class="text-xs text-slate-500">Note: Remote servers must allow CORS (e.g. raw GitHub URLs).</p>
+      <input id="urlInput" type="url" placeholder="https://raw.githubusercontent.com/..."
+        class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600" />
+      <div class="flex justify-end gap-2">
+        <button id="cancelUrlBtn" class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300">Cancel</button>
+        <button id="submitUrlBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-teal-700 text-white">Fetch &amp; Analyze</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Safe DOM creation helper (no raw innerHTML interpolation)
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    const MISSING_TOKENS = new Set(['', 'null', 'na', 'n/a', 'nan', 'none', '#n/a', '#na']);
+    const BOOL_WORDS = new Set(['true', 'false', 'yes', 'no', 'y', 'n', 't', 'f']);
+    const ID_REGEX = /(^id$|_id$|^.*id$|uuid|guid|account_no|customer_no|record_id|ssn|key$)/i;
+    const EMAIL_REGEX = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+    const PHONE_REGEX = /(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,4})[\s.-]?\d{3,4}[\s.-]?\d{4}\b/g;
+    const NAME_COL_REGEX = /(^|_)(name|full_name|first_name|last_name|customer_name|contact|employee|person|owner|manager)(_|$)/i;
+    const EMAIL_COL_REGEX = /(email|e-mail|mail)/i;
+    const PHONE_COL_REGEX = /(phone|mobile|tel|contact_no|cell)/i;
+
+    let currentWorkbook = null;
+    let currentProfile = null;
+    let currentAiResult = null;
+    let currentGoal = '';
+    let chartInstances = [];
+
+    function destroyCharts() {
+      chartInstances.forEach(c => { try { c.destroy(); } catch {} });
+      chartInstances = [];
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('uploadErrorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+    function clearError() {
+      document.getElementById('uploadErrorBox').classList.add('hidden');
+    }
+
+    function showView(viewId) {
+      ['uploadView', 'sheetPickerView', 'dashboardView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      document.getElementById('resetBtn').classList.toggle('hidden', viewId === 'uploadView');
+      document.getElementById('exportBtn').disabled = viewId !== 'dashboardView' || !currentProfile;
+    }
+
+    function parseWorkbookFromBytes(fileName, arrayBuffer) {
+      if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+        throw new Error('The selected file is empty (0 bytes).');
+      }
+      const ext = (fileName.split('.').pop() || '').toLowerCase();
+      if (!['csv', 'tsv', 'xlsx', 'xls', 'xlsm'].includes(ext)) {
+        throw new Error('Unsupported file format. Please upload a .csv, .xlsx, or .xls file.');
+      }
+      let wb;
+      try {
+        wb = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array', raw: false });
+      } catch (e) {
+        throw new Error('Could not parse this file. It may be corrupt or password-protected.');
+      }
+      if (!wb.SheetNames || wb.SheetNames.length === 0) {
+        throw new Error('No readable sheets were found in this file.');
+      }
+      const sheets = wb.SheetNames.map(name => {
+        const ws = wb.Sheets[name];
+        const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', blankrows: true });
+        if (!aoa || aoa.length === 0) return null;
+        const rawHeaders = aoa[0].map((h, i) => {
+          const t = String(h ?? '').trim();
+          return t || `Column_${i + 1}`;
+        });
+        // Deduplicate headers
+        const seen = {};
+        const headers = rawHeaders.map(h => {
+          seen[h] = (seen[h] || 0) + 1;
+          return seen[h] > 1 ? `${h}_${seen[h]}` : h;
+        });
+        const rows = aoa.slice(1).map(r => headers.map((_, idx) => String(r[idx] ?? '').trim()));
+        return { name, headers, rows };
+      }).filter(Boolean);
+
+      if (sheets.length === 0) {
+        throw new Error('This file contains no readable header row or data.');
+      }
+      return { fileName, format: ext.toUpperCase(), sheets };
+    }
+
+    function isMissing(val) {
+      return MISSING_TOKENS.has(String(val ?? '').trim().toLowerCase());
+    }
+
+    function parseNumber(val) {
+      const cleaned = String(val ?? '').trim().replace(/,/g, '').replace(/^[$€£]/, '').replace(/%$/, '').trim();
+      if (!cleaned) return null;
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function inferType(nonMissing) {
+      if (nonMissing.length === 0) return 'Empty';
+      const sample = nonMissing.slice(0, 500);
+      const total = sample.length;
+      const boolHits = sample.filter(v => BOOL_WORDS.has(v.toLowerCase())).length;
+      if (boolHits / total >= 0.9) return 'Boolean';
+      const nums = sample.map(parseNumber).filter(v => v !== null);
+      if (nums.length / total >= 0.85) {
+        return nums.every(v => Number.isInteger(v)) ? 'Integer' : 'Decimal';
+      }
+      const dateRegex = /^\d{4}[-/]\d{1,2}[-/]\d{1,2}|^\d{1,2}[-/]\d{1,2}[-/]\d{2,4}/;
+      const dateHits = sample.filter(v => dateRegex.test(v)).length;
+      if (dateHits / total >= 0.8) return 'Date/Time';
+      return 'Categorical';
+    }
+
+    function percentile(sorted, p) {
+      if (sorted.length === 1) return sorted[0];
+      const rank = (p / 100) * (sorted.length - 1);
+      const lo = Math.floor(rank), hi = Math.ceil(rank);
+      return sorted[lo] + (rank - lo) * (sorted[hi] - sorted[lo]);
+    }
+
+    function pearson(a, b) {
+      let n = 0, sA = 0, sB = 0;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== null && b[i] !== null) { sA += a[i]; sB += b[i]; n++; }
+      }
+      if (n < 5) return null;
+      const mA = sA / n, mB = sB / n;
+      let num = 0, dA = 0, dB = 0;
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] !== null && b[i] !== null) {
+          const da = a[i] - mA, db = b[i] - mB;
+          num += da * db; dA += da * da; dB += db * db;
+        }
+      }
+      const den = Math.sqrt(dA * dB);
+      return den <= 1e-12 ? null : Math.max(-1, Math.min(1, num / den));
+    }
+
+    function maskValue(header, rawVal) {
+      let v = String(rawVal ?? '').trim();
+      if (!v) return { value: '', masked: false };
+      let masked = false;
+      if (EMAIL_COL_REGEX.test(header)) return { value: '[MASKED_EMAIL]', masked: true };
+      if (PHONE_COL_REGEX.test(header)) return { value: '[MASKED_PHONE]', masked: true };
+      if (NAME_COL_REGEX.test(header)) return { value: '[MASKED_NAME]', masked: true };
+      if (EMAIL_REGEX.test(v)) { v = v.replace(EMAIL_REGEX, '[MASKED_EMAIL]'); masked = true; }
+      if (PHONE_REGEX.test(v)) { v = v.replace(PHONE_REGEX, '[MASKED_PHONE]'); masked = true; }
+      return { value: v, masked };
+    }
+
+    function profileSheet(fileName, format, sheet) {
+      const { headers, rows } = sheet;
+      const rowCount = rows.length;
+      const colCount = headers.length;
+      const nonEmptyRows = rows.filter(r => r.some(c => !isMissing(c)));
+      const emptyRowCount = rowCount - nonEmptyRows.length;
+
+      const seenRows = new Set();
+      let dupCount = 0;
+      for (const r of nonEmptyRows) {
+        const key = JSON.stringify(r);
+        if (seenRows.has(key)) dupCount++;
+        else seenRows.add(key);
+      }
+      const dupRate = nonEmptyRows.length > 0 ? dupCount / nonEmptyRows.length : 0;
+
+      const numericSeries = {};
+      const columns = headers.map((name, idx) => {
+        const vals = rows.map(r => r[idx] || '');
+        const nonMissing = vals.filter(v => !isMissing(v));
+        const missingCount = rowCount - nonMissing.length;
+        const missingRate = rowCount > 0 ? missingCount / rowCount : 1;
+        const counts = {};
+        nonMissing.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+        const uniqueCount = Object.keys(counts).length;
+        const uniqueRate = nonMissing.length > 0 ? uniqueCount / nonMissing.length : 0;
+        const dataType = inferType(nonMissing);
+        const isConstant = nonMissing.length > 0 && uniqueCount <= 1;
+
+        let numericStats = null;
+        if (dataType === 'Integer' || dataType === 'Decimal') {
+          const parsed = vals.map(v => isMissing(v) ? null : parseNumber(v));
+          numericSeries[idx] = parsed;
+          const nums = parsed.filter(v => v !== null).sort((a, b) => a - b);
+          if (nums.length > 0) {
+            const min = nums[0], max = nums[nums.length - 1];
+            const mean = nums.reduce((s, x) => s + x, 0) / nums.length;
+            const median = percentile(nums, 50), q1 = percentile(nums, 25), q3 = percentile(nums, 75);
+            const iqr = Math.max(0, q3 - q1);
+            const lo = q1 - 1.5 * iqr, hi = q3 + 1.5 * iqr;
+            const outliers = iqr > 0 ? nums.filter(x => x < lo || x > hi).length : 0;
+            const variance = nums.length > 1 ? nums.reduce((s, x) => s + (x - mean) ** 2, 0) / (nums.length - 1) : 0;
+            numericStats = { min, max, mean, median, q1, q3, stdDev: Math.sqrt(variance), outliers };
+          }
+        }
+
+        const isId = (ID_REGEX.test(name) && uniqueRate >= 0.9 && dataType !== 'Decimal') ||
+          (dataType === 'Categorical' && nonMissing.length >= 15 && uniqueRate >= 0.98) ||
+          (dataType === 'Integer' && nonMissing.length >= 50 && uniqueRate >= 1.0);
+
+        const topValues = Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([value, count]) => ({ value, count, pct: nonMissing.length ? (count / nonMissing.length) * 100 : 0 }));
+
+        let isImbalanced = false, minorityLabel = null, minorityRate = null;
+        if (!isId && (dataType === 'Categorical' || dataType === 'Boolean') && uniqueCount >= 2 && uniqueCount <= 12 && nonMissing.length >= 10) {
+          const sorted = Object.entries(counts).sort((a, b) => a[1] - b[1]);
+          const minPct = sorted[0][1] / nonMissing.length;
+          const ratio = sorted[sorted.length - 1][1] / Math.max(1, sorted[0][1]);
+          if (minPct < 0.2 || ratio >= 4.0) {
+            isImbalanced = true; minorityLabel = sorted[0][0]; minorityRate = minPct;
+          }
+        }
+
+        return { name, index: idx, dataType, totalCount: rowCount, missingCount, missingRate, uniqueCount, uniqueRate, isId, isConstant, isImbalanced, minorityLabel, minorityRate, numericStats, topValues };
+      });
+
+      const totalCells = rowCount * colCount;
+      const overallMissingRate = totalCells > 0 ? columns.reduce((s, c) => s + c.missingCount, 0) / totalCells : 1;
+
+      const candNum = columns.filter(c => !c.isId && !c.isConstant && (c.dataType === 'Integer' || c.dataType === 'Decimal')).slice(0, 25);
+      const correlatedPairs = [];
+      for (let i = 0; i < candNum.length; i++) {
+        for (let j = i + 1; j < candNum.length; j++) {
+          const r = pearson(numericSeries[candNum[i].index], numericSeries[candNum[j].index]);
+          if (r !== null && Math.abs(r) >= 0.75) {
+            correlatedPairs.push({ a: candNum[i].name, b: candNum[j].name, r });
+          }
+        }
+      }
+      correlatedPairs.sort((x, y) => Math.abs(y.r) - Math.abs(x.r));
+
+      const issues = [];
+      if (rowCount === 0 || nonEmptyRows.length === 0) {
+        issues.push({ severity: 'CRITICAL', title: 'No populated data rows', desc: 'This sheet has headers only or completely blank rows.', metric: `${nonEmptyRows.length}/${rowCount}` });
+      } else if (emptyRowCount > 0) {
+        issues.push({ severity: 'WARNING', title: `${emptyRowCount} completely blank rows`, desc: 'Drop empty rows before preprocessing.', metric: `${emptyRowCount} rows` });
+      }
+      if (dupCount > 0) {
+        issues.push({ severity: dupRate >= 0.05 ? 'WARNING' : 'INFO', title: `${dupCount} duplicate rows detected`, desc: 'Deduplicate records to prevent train/test leakage and biased weights.', metric: `${(dupRate * 100).toFixed(1)}%` });
+      }
+      const emptyCols = columns.filter(c => c.dataType === 'Empty');
+      if (emptyCols.length && nonEmptyRows.length) {
+        issues.push({ severity: 'CRITICAL', title: `${emptyCols.length} completely empty column(s)`, desc: `Drop empty columns: ${emptyCols.map(c => c.name).join(', ')}`, metric: '100% missing' });
+      }
+      columns.filter(c => c.dataType !== 'Empty' && c.missingRate >= 0.25).forEach(c => {
+        issues.push({ severity: c.missingRate >= 0.5 ? 'CRITICAL' : 'WARNING', title: `High missingness in "${c.name}"`, desc: `${c.missingCount}/${c.totalCount} values missing. Impute or drop column.`, metric: `${(c.missingRate * 100).toFixed(1)}%` });
+      });
+      const mildMissing = columns.filter(c => c.dataType !== 'Empty' && c.missingCount > 0 && c.missingRate < 0.25);
+      if (mildMissing.length) {
+        const totalM = mildMissing.reduce((s, c) => s + c.missingCount, 0);
+        issues.push({ severity: mildMissing.some(c => c.missingRate >= 0.1) ? 'WARNING' : 'INFO', title: `Missing values in ${mildMissing.length} column(s)`, desc: mildMissing.map(c => `${c.name} (${c.missingCount}, ${(c.missingRate * 100).toFixed(1)}%)`).join(', ') + ' — impute numeric (median/KNN) & categorical (mode).', metric: `${totalM} cells` });
+      }
+      const idCols = columns.filter(c => c.isId);
+      if (idCols.length) {
+        issues.push({ severity: 'INFO', title: `${idCols.length} identifier column(s) flagged`, desc: `Exclude from model features to avoid overfitting: ${idCols.map(c => c.name).join(', ')}`, metric: `${idCols.length} col(s)` });
+      }
+      const constCols = columns.filter(c => c.isConstant);
+      if (constCols.length) {
+        issues.push({ severity: 'WARNING', title: `${constCols.length} constant column(s)`, desc: `Remove zero-variance columns: ${constCols.map(c => c.name).join(', ')}`, metric: '1 unique' });
+      }
+      columns.filter(c => c.isImbalanced).forEach(c => {
+        issues.push({ severity: c.minorityRate < 0.1 ? 'CRITICAL' : 'WARNING', title: `Class imbalance in "${c.name}"`, desc: `Minority "${c.minorityLabel}" is ${(c.minorityRate * 100).toFixed(1)}%. Use stratified splits and PR-AUC/F1.`, metric: `${(c.minorityRate * 100).toFixed(1)}%` });
+      });
+      correlatedPairs.forEach(p => {
+        issues.push({ severity: Math.abs(p.r) >= 0.92 ? 'WARNING' : 'INFO', title: `High correlation: "${p.a}" & "${p.b}"`, desc: `Pearson r = ${p.r.toFixed(2)}. Consider regularization, PCA, or dropping redundant feature.`, metric: `r=${p.r.toFixed(2)}` });
+      });
+      columns.forEach(c => {
+        if (c.numericStats && c.numericStats.outliers > 0) {
+          const nonM = c.totalCount - c.missingCount;
+          const outRate = nonM ? c.numericStats.outliers / nonM : 0;
+          if (outRate >= 0.03 || c.numericStats.outliers >= 5) {
+            issues.push({ severity: outRate >= 0.1 ? 'WARNING' : 'INFO', title: `Outliers in "${c.name}"`, desc: `${c.numericStats.outliers} values (${(outRate * 100).toFixed(1)}%) lie outside 1.5xIQR bounds.`, metric: `${c.numericStats.outliers}` });
+          }
+        }
+      });
+
+      let health;
+      if (rowCount === 0 || nonEmptyRows.length === 0) {
+        health = { score: 0, grade: 'Unusable (No Data)', formula: '100 - 100 (No populated rows) = 0 / 100' };
+      } else {
+        const compP = Math.min(35, Math.round(overallMissingRate * 35));
+        const dupP = Math.min(15, Math.round(dupRate * 30));
+        const structP = Math.min(25, (emptyCols.length + constCols.length) * 5 + columns.filter(c => c.numericStats && (c.numericStats.outliers / Math.max(1, c.totalCount - c.missingCount)) >= 0.08).length * 4);
+        const redP = Math.min(25, correlatedPairs.filter(p => Math.abs(p.r) >= 0.85).length * 5 + columns.filter(c => c.isImbalanced).length * 4);
+        const score = Math.max(0, Math.min(100, 100 - compP - dupP - structP - redP));
+        const grade = score >= 85 ? 'Excellent' : score >= 70 ? 'Good' : score >= 50 ? 'Fair' : 'Needs Cleaning';
+        health = { score, grade, formula: `100 - ${compP} (Missing) - ${dupP} (Duplicates) - ${structP} (Const/Outliers) - ${redP} (Corr/Imbalance) = ${score} / 100` };
+      }
+
+      let maskedFields = 0;
+      const maskedSamples = nonEmptyRows.slice(0, 6).map(row => {
+        const obj = {};
+        headers.forEach((h, i) => {
+          const m = maskValue(h, row[i]);
+          if (m.masked) maskedFields++;
+          obj[h] = m.value;
+        });
+        return obj;
+      });
+
+      return { fileName, sheetName: sheet.name, format, rowCount, nonEmptyRowCount: nonEmptyRows.length, emptyRowCount, colCount, dupCount, dupRate, overallMissingRate, columns, correlatedPairs, issues, health, maskedSamples, maskedFields };
+    }
+
+    function renderDashboard() {
+      destroyCharts();
+      const p = currentProfile;
+      document.getElementById('dashFileName').textContent = p.fileName;
+      document.getElementById('dashSheetBadge').textContent = `${p.sheetName} • Score ${p.health.score}/100`;
+      document.getElementById('dashSubtitle').textContent = `${p.rowCount} rows • ${p.colCount} columns • ${p.maskedFields} PII field(s) masked`;
+      document.getElementById('issuesBadge').textContent = p.issues.length;
+      document.getElementById('switchSheetBtn').classList.toggle('hidden', !currentWorkbook || currentWorkbook.sheets.length <= 1);
+      document.getElementById('exportBtn').disabled = false;
+
+      renderProfileTab();
+      renderQualityTab();
+      renderRecommendationsTab();
+      renderInsightsTab();
+    }
+
+    function renderProfileTab() {
+      const p = currentProfile;
+      const root = document.getElementById('tab-profile');
+      root.replaceChildren();
+
+      const kpiGrid = el('div', 'grid grid-cols-2 sm:grid-cols-4 gap-3');
+      [
+        ['Total Rows', p.rowCount, `${p.nonEmptyRowCount} populated`],
+        ['Columns', p.colCount, p.format],
+        ['Missing Cells', `${(p.overallMissingRate * 100).toFixed(1)}%`, `${p.emptyRowCount} blank rows`],
+        ['Duplicates', p.dupCount, `${(p.dupRate * 100).toFixed(1)}% of rows`]
+      ].forEach(([lbl, val, sub]) => {
+        const card = el('div', 'bg-white rounded-xl border border-slate-200 p-4');
+        card.append(el('p', 'text-xs text-slate-500 font-medium', lbl), el('p', 'text-2xl font-bold mt-1', val), el('p', 'text-xs text-slate-400 mt-0.5', sub));
+        kpiGrid.appendChild(card);
+      });
+      root.appendChild(kpiGrid);
+
+      // Charts row
+      const chartRow = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-4');
+      const typeCard = el('div', 'bg-white rounded-xl border border-slate-200 p-4');
+      typeCard.appendChild(el('h3', 'text-sm font-bold mb-3', 'Column Types Breakdown'));
+      const typeCanvas = el('canvas'); typeCanvas.height = 170;
+      typeCard.appendChild(typeCanvas);
+
+      const missCard = el('div', 'bg-white rounded-xl border border-slate-200 p-4');
+      missCard.appendChild(el('h3', 'text-sm font-bold mb-3', 'Missing Values (%) by Column'));
+      const missCanvas = el('canvas'); missCanvas.height = 170;
+      missCard.appendChild(missCanvas);
+
+      chartRow.append(typeCard, missCard);
+      root.appendChild(chartRow);
+
+      const typeCounts = {};
+      p.columns.forEach(c => { typeCounts[c.dataType] = (typeCounts[c.dataType] || 0) + 1; });
+      chartInstances.push(new Chart(typeCanvas, {
+        type: 'doughnut',
+        data: { labels: Object.keys(typeCounts), datasets: [{ data: Object.values(typeCounts), backgroundColor: ['#0F766E', '#4F46E5', '#D97706', '#059669', '#0284C7', '#94A3B8'] }] },
+        options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
+      }));
+
+      const topMiss = [...p.columns].sort((a, b) => b.missingRate - a.missingRate).slice(0, 8);
+      chartInstances.push(new Chart(missCanvas, {
+        type: 'bar',
+        data: { labels: topMiss.map(c => c.name), datasets: [{ label: 'Missing %', data: topMiss.map(c => +(c.missingRate * 100).toFixed(1)), backgroundColor: '#0F766E' }] },
+        options: { indexAxis: 'y', scales: { x: { max: 100 } }, plugins: { legend: { display: false } } }
+      }));
+
+      // Column table
+      const tableCard = el('div', 'bg-white rounded-xl border border-slate-200 p-4 overflow-x-auto');
+      tableCard.appendChild(el('h3', 'text-sm font-bold mb-3', `All Columns (${p.columns.length})`));
+      const tbl = el('table', 'w-full text-xs text-left');
+      const thead = el('thead', 'bg-slate-50 text-slate-600 uppercase');
+      const hr = el('tr');
+      ['Column', 'Type', 'Missing', 'Unique', 'Flags', 'Summary Statistics / Top Values'].forEach(h => hr.appendChild(el('th', 'px-3 py-2 font-semibold', h)));
+      thead.appendChild(hr);
+      const tbody = el('tbody', 'divide-y divide-slate-100');
+      p.columns.forEach(c => {
+        const tr = el('tr');
+        const flags = [c.isId ? 'ID' : '', c.isConstant ? 'Constant' : '', c.isImbalanced ? 'Imbalanced' : ''].filter(Boolean).join(', ') || '—';
+        const stats = c.numericStats
+          ? `min=${c.numericStats.min.toFixed(2)}, med=${c.numericStats.median.toFixed(2)}, mean=${c.numericStats.mean.toFixed(2)}, max=${c.numericStats.max.toFixed(2)}, std=${c.numericStats.stdDev.toFixed(2)}, outliers=${c.numericStats.outliers}`
+          : c.topValues.slice(0, 3).map(v => `${v.value} (${v.count})`).join(', ') || '—';
+        [c.name, c.dataType, `${c.missingCount} (${(c.missingRate * 100).toFixed(1)}%)`, c.uniqueCount, flags, stats].forEach((val, idx) => {
+          tr.appendChild(el('td', `px-3 py-2 ${idx === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'}`, val));
+        });
+        tbody.appendChild(tr);
+      });
+      tbl.append(thead, tbody);
+      tableCard.appendChild(tbl);
+      root.appendChild(tableCard);
+
+      // Masked preview
+      const prevCard = el('div', 'bg-white rounded-xl border border-slate-200 p-4 overflow-x-auto');
+      prevCard.appendChild(el('h3', 'text-sm font-bold mb-2', `Sample Rows Preview (${p.maskedFields} PII field(s) scrubbed)`));
+      if (p.maskedSamples.length) {
+        const pt = el('table', 'w-full text-xs text-left');
+        const ph = el('thead', 'bg-slate-50');
+        const phr = el('tr');
+        p.columns.forEach(c => phr.appendChild(el('th', 'px-3 py-2 font-semibold', c.name)));
+        ph.appendChild(phr);
+        const pb = el('tbody', 'divide-y divide-slate-100');
+        p.maskedSamples.forEach(row => {
+          const tr = el('tr');
+          p.columns.forEach(c => tr.appendChild(el('td', 'px-3 py-2 text-slate-600 whitespace-nowrap', row[c.name] || '—')));
+          pb.appendChild(tr);
+        });
+        pt.append(ph, pb);
+        prevCard.appendChild(pt);
+      }
+      root.appendChild(prevCard);
+    }
+
+    function renderQualityTab() {
+      const p = currentProfile;
+      const root = document.getElementById('tab-quality');
+      root.replaceChildren();
+
+      const hCard = el('div', 'bg-white rounded-xl border border-slate-200 p-5 space-y-2');
+      hCard.append(
+        el('div', 'flex items-center justify-between', ''),
+      );
+      const topRow = hCard.firstChild;
+      topRow.append(
+        el('h3', 'text-base font-bold', 'Data Health Score'),
+        el('span', 'text-2xl font-extrabold text-teal-700', `${p.health.score} / 100 (${p.health.grade})`)
+      );
+      hCard.appendChild(el('p', 'text-xs font-mono-code bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-700', p.health.formula));
+      root.appendChild(hCard);
+
+      if (p.correlatedPairs.length) {
+        const cCard = el('div', 'bg-white rounded-xl border border-slate-200 p-4 space-y-2');
+        cCard.appendChild(el('h3', 'text-sm font-bold', 'Highly Correlated Features (|r| >= 0.75)'));
+        p.correlatedPairs.forEach(pair => {
+          cCard.appendChild(el('p', 'text-xs text-slate-700', `${pair.a} ↔ ${pair.b} : r = ${pair.r.toFixed(3)}`));
+        });
+        root.appendChild(cCard);
+      }
+
+      const listCard = el('div', 'space-y-2.5');
+      if (!p.issues.length) {
+        listCard.appendChild(el('div', 'bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-900', 'No material quality issues detected.'));
+      } else {
+        p.issues.forEach(iss => {
+          const cls = iss.severity === 'CRITICAL' ? 'bg-red-50 border-red-200 text-red-900'
+            : iss.severity === 'WARNING' ? 'bg-amber-50 border-amber-200 text-amber-900'
+            : 'bg-white border-slate-200 text-slate-800';
+          const box = el('div', `rounded-xl border p-4 ${cls}`);
+          const hdr = el('div', 'flex items-center justify-between gap-2');
+          hdr.append(el('p', 'font-semibold text-sm', `[${iss.severity}] ${iss.title}`), el('span', 'text-xs font-mono-code font-semibold', iss.metric));
+          box.append(hdr, el('p', 'text-xs mt-1 opacity-90', iss.desc));
+          listCard.appendChild(box);
+        });
+      }
+      root.appendChild(listCard);
+    }
+
+    function renderRecommendationsTab() {
+      const root = document.getElementById('tab-recommendations');
+      root.replaceChildren();
+
+      const ctrl = el('div', 'bg-white rounded-xl border border-slate-200 p-4 space-y-3');
+      ctrl.appendChild(el('label', 'block text-xs font-semibold text-slate-700', 'Optional Business Goal'));
+      const goalInput = el('input', 'w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600');
+      goalInput.type = 'text';
+      goalInput.value = currentGoal;
+      goalInput.placeholder = 'e.g., Reduce churn by 15%, segment customers, detect anomalies...';
+      goalInput.addEventListener('input', e => { currentGoal = e.target.value; });
+      const runBtn = el('button', 'w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition', 'Generate Gemini AI Recommendations');
+      runBtn.addEventListener('click', runGeminiAnalysis);
+      ctrl.append(goalInput, runBtn);
+      root.appendChild(ctrl);
+
+      const statusArea = el('div', 'space-y-4');
+      statusArea.id = 'aiStatusArea';
+      root.appendChild(statusArea);
+      if (currentAiResult) renderAiSuccess(statusArea, currentAiResult);
+    }
+
+    function renderInsightsTab() {
+      const root = document.getElementById('tab-insights');
+      root.replaceChildren();
+      if (!currentAiResult) {
+        root.appendChild(el('div', 'bg-white rounded-xl border border-slate-200 p-5 text-sm text-slate-500', 'Run Gemini AI Recommendations first to view business applications, expected outcomes, and limitations.'));
+        return;
+      }
+      const r = currentAiResult;
+      const makeSection = (title, items) => {
+        const card = el('div', 'bg-white rounded-xl border border-slate-200 p-5 space-y-2');
+        card.appendChild(el('h3', 'text-base font-bold', title));
+        const ul = el('ul', 'list-disc pl-5 space-y-1.5 text-sm text-slate-700');
+        (items || []).forEach(x => ul.appendChild(el('li', '', x)));
+        card.appendChild(ul);
+        return card;
+      };
+      root.append(
+        makeSection('Business Applications', r.businessApplications),
+        makeSection('Expected Outcomes', r.expectedOutcomes),
+        makeSection('Limitations & Guardrails', r.limitations)
+      );
+    }
+
+    function renderAiSuccess(container, res) {
+      container.replaceChildren();
+      const sumCard = el('div', 'bg-white rounded-xl border border-slate-200 p-5 space-y-2');
+      sumCard.append(el('h3', 'text-base font-bold', 'Dataset & Target Assessment'), el('p', 'text-sm text-slate-700', res.datasetSummary), el('p', 'text-xs bg-indigo-50 text-indigo-900 rounded-lg p-3', res.targetDetectionNote));
+      container.appendChild(sumCard);
+
+      (res.objectives || []).forEach((obj, idx) => {
+        const card = el('div', 'bg-white rounded-xl border border-slate-200 p-5 space-y-4');
+        card.append(
+          el('h4', 'text-base font-bold text-slate-900', `Objective ${idx + 1}: ${obj.objectiveName} (${obj.problemType})`),
+          el('p', 'text-xs text-slate-600', `Target: ${obj.targetColumn}  |  Inputs: ${(obj.inputColumns || []).join(', ') || 'All valid non-ID columns'}`),
+          el('p', 'text-sm text-slate-700', obj.rationale)
+        );
+        const best = el('div', 'bg-teal-50 border border-teal-200 rounded-xl p-3.5');
+        best.append(el('p', 'text-sm font-bold text-teal-900', `Best Algorithm: ${obj.bestAlgorithm}`), el('p', 'text-xs text-teal-800 mt-1', obj.bestAlgorithmJustification));
+        card.appendChild(best);
+
+        const rankWrap = el('div', 'space-y-2');
+        rankWrap.appendChild(el('p', 'text-xs font-bold uppercase tracking-wider text-slate-500', 'Ranked Algorithms'));
+        (obj.rankedAlgorithms || []).forEach((a, i) => {
+          const row = el('div', 'bg-slate-50 rounded-lg p-3 space-y-1');
+          row.append(
+            el('div', 'flex justify-between text-sm font-semibold', `#${i + 1} ${a.algorithmName} (${a.suitabilityScore}/100)`),
+            el('p', 'text-xs text-slate-600', a.reason),
+            el('p', 'text-xs text-teal-700 font-medium', `Metric: ${a.evaluationMetric}`)
+          );
+          rankWrap.appendChild(row);
+        });
+        card.appendChild(rankWrap);
+
+        if ((obj.preprocessingSteps || []).length) {
+          const pre = el('div', 'space-y-1');
+          pre.appendChild(el('p', 'text-xs font-bold uppercase tracking-wider text-slate-500', 'Preprocessing Steps'));
+          const ol = el('ol', 'list-decimal pl-5 text-xs text-slate-700 space-y-1');
+          obj.preprocessingSteps.forEach(s => ol.appendChild(el('li', '', s)));
+          pre.appendChild(ol);
+          card.appendChild(pre);
+        }
+        if ((obj.statisticalTechniques || []).length) {
+          const st = el('div', 'space-y-1');
+          st.appendChild(el('p', 'text-xs font-bold uppercase tracking-wider text-slate-500', 'Statistical Techniques'));
+          const ul = el('ul', 'list-disc pl-5 text-xs text-slate-700 space-y-1');
+          obj.statisticalTechniques.forEach(s => ul.appendChild(el('li', '', s)));
+          st.appendChild(ul);
+          card.appendChild(st);
+        }
+        container.appendChild(card);
+      });
+    }
+
+    async function runGeminiAnalysis() {
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      const area = document.getElementById('aiStatusArea');
+      area.replaceChildren(el('div', 'bg-white border border-slate-200 rounded-xl p-5 text-sm text-slate-600', 'Calling Gemini API with masked dataset profile…'));
+      const p = currentProfile;
+      const prompt = `You are InsightPilot, a principal data scientist.
+Analyze this dataset profile (PII already masked) and optional business goal, and return ONLY valid JSON matching the schema below.
+CRITICAL: NEVER invent column names. Use ONLY columns from AVAILABLE_COLUMNS: ${JSON.stringify(p.columns.map(c => c.name))}. Support no-target unsupervised tasks if appropriate. Do not restrict algorithms to a fixed list.
+
+BUSINESS GOAL: ${currentGoal || 'Infer highest-impact objectives from dataset'}
+FILE: ${p.fileName} (${p.rowCount} rows, ${p.colCount} cols, health=${p.health.score}/100)
+COLUMNS: ${JSON.stringify(p.columns.map(c => ({ name: c.name, type: c.dataType, missing: c.missingCount, unique: c.uniqueCount, isId: c.isId, isConstant: c.isConstant, isImbalanced: c.isImbalanced, stats: c.numericStats, top: c.topValues.slice(0, 3) })))}
+CORRELATIONS: ${JSON.stringify(p.correlatedPairs)}
+QUALITY_ISSUES: ${JSON.stringify(p.issues)}
+MASKED_SAMPLE_ROWS: ${JSON.stringify(p.maskedSamples)}
+
+JSON SCHEMA:
+{"datasetSummary":"string","targetDetectionNote":"string","objectives":[{"objectiveName":"string","problemType":"string","targetColumn":"string","inputColumns":["string"],"rationale":"string","preprocessingSteps":["string"],"rankedAlgorithms":[{"algorithmName":"string","suitabilityScore":85,"reason":"string","evaluationMetric":"string"}],"bestAlgorithm":"string","bestAlgorithmJustification":"string","statisticalTechniques":["string"]}],"businessApplications":["string"],"expectedOutcomes":["string"],"limitations":["string"]}`;
+
+      try {
+        let text;
+        if (apiKey) {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          if (!resp.ok) throw new Error(`Gemini API HTTP ${resp.status}`);
+          const data = await resp.json();
+          text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        } else {
+          const resp = await fetch('/api/recommend', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            if (resp.status === 404 || resp.status === 503) {
+              throw new Error('Add GEMINI_API_KEY in Vercel Settings -> Environment Variables (and redeploy), or paste your Gemini API key in the top bar.');
+            }
+            throw new Error(data.error || `Server error HTTP ${resp.status}`);
+          }
+          text = data.text;
+        }
+        if (!text) throw new Error('Empty Gemini response.');
+        currentAiResult = JSON.parse(text);
+        renderAiSuccess(area, currentAiResult);
+        renderInsightsTab();
+      } catch (err) {
+        const errBox = el('div', 'bg-red-50 border border-red-200 rounded-xl p-4 space-y-2');
+        errBox.appendChild(el('p', 'text-sm text-red-900 font-semibold', `AI request failed: ${err.message}`));
+        const retry = el('button', 'px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-semibold', 'Retry Analysis');
+        retry.addEventListener('click', runGeminiAnalysis);
+        errBox.appendChild(retry);
+        area.replaceChildren(errBox);
+      }
+    }
+
+    function activateSheet(idx) {
+      currentAiResult = null;
+      currentProfile = profileSheet(currentWorkbook.fileName, currentWorkbook.format, currentWorkbook.sheets[idx]);
+      showView('dashboardView');
+      renderDashboard();
+    }
+
+    function handleParsedWorkbook(wb) {
+      currentWorkbook = wb;
+      if (wb.sheets.length > 1) {
+        document.getElementById('sheetPickerSubtitle').textContent = `${wb.fileName} contains ${wb.sheets.length} sheets. Choose one to profile.`;
+        const list = document.getElementById('sheetList');
+        list.replaceChildren();
+        wb.sheets.forEach((s, idx) => {
+          const btn = el('button', 'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 flex justify-between items-center');
+          btn.append(el('span', 'font-semibold text-sm', s.name), el('span', 'text-xs text-slate-500', `${s.rows.length} rows • ${s.headers.length} cols`));
+          btn.addEventListener('click', () => activateSheet(idx));
+          list.appendChild(btn);
+        });
+        showView('sheetPickerView');
+      } else {
+        activateSheet(0);
+      }
+    }
+
+    document.getElementById('fileInput').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      clearError();
+      try {
+        handleParsedWorkbook(parseWorkbookFromBytes(file.name, await file.arrayBuffer()));
+      } catch (err) { showError(err.message); }
+      e.target.value = '';
+    });
+
+    const dz = document.getElementById('dropZone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('bg-teal-100/60'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('bg-teal-100/60'));
+    dz.addEventListener('drop', async e => {
+      e.preventDefault(); dz.classList.remove('bg-teal-100/60');
+      const file = e.dataTransfer.files?.[0];
+      if (!file) return;
+      clearError();
+      try { handleParsedWorkbook(parseWorkbookFromBytes(file.name, await file.arrayBuffer())); }
+      catch (err) { showError(err.message); }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white'
+            : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200';
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => { currentProfile = null; currentAiResult = null; showView('uploadView'); });
+    document.getElementById('sheetBackBtn').addEventListener('click', () => showView('uploadView'));
+    document.getElementById('switchSheetBtn').addEventListener('click', () => showView('sheetPickerView'));
+
+    document.getElementById('openPasteModalBtn').addEventListener('click', () => document.getElementById('pasteModal').classList.remove('hidden'));
+    document.getElementById('cancelPasteBtn').addEventListener('click', () => document.getElementById('pasteModal').classList.add('hidden'));
+    document.getElementById('submitPasteBtn').addEventListener('click', () => {
+      const txt = document.getElementById('pasteTextarea').value.trim();
+      document.getElementById('pasteModal').classList.add('hidden');
+      if (!txt) return;
+      clearError();
+      try { handleParsedWorkbook(parseWorkbookFromBytes('pasted_data.csv', new TextEncoder().encode(txt).buffer)); }
+      catch (err) { showError(err.message); }
+    });
+
+    document.getElementById('openUrlModalBtn').addEventListener('click', () => document.getElementById('urlModal').classList.remove('hidden'));
+    document.getElementById('cancelUrlBtn').addEventListener('click', () => document.getElementById('urlModal').classList.add('hidden'));
+    document.getElementById('submitUrlBtn').addEventListener('click', async () => {
+      const url = document.getElementById('urlInput').value.trim();
+      document.getElementById('urlModal').classList.add('hidden');
+      if (!url) return;
+      clearError();
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} downloading dataset.`);
+        const buf = await res.arrayBuffer();
+        const name = url.split('/').pop()?.split('?')[0] || 'remote_dataset.csv';
+        handleParsedWorkbook(parseWorkbookFromBytes(name, buf));
+      } catch (err) { showError(err.message); }
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      if (!currentProfile) return;
+      const p = currentProfile;
+      const lines = [
+        `# InsightPilot Analytics Advisory Report`,
+        `- **File:** ${p.fileName} (${p.sheetName})`,
+        `- **Health Score:** ${p.health.score}/100 (${p.health.grade})`,
+        `- **Formula:** ${p.health.formula}`,
+        ``, `## Quality Issues`,
+        ...(p.issues.length ? p.issues.map(i => `- **[${i.severity}] ${i.title}**: ${i.desc}`) : ['- None']),
+        ``, `## AI Recommendations`,
+        ...(currentAiResult ? [currentAiResult.datasetSummary, '', JSON.stringify(currentAiResult, null, 2)] : ['_Not generated yet._'])
+      ].join('\n');
+      const blob = new Blob([lines], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${p.fileName.replace(/\.[^.]+$/, '')}_report.md`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
